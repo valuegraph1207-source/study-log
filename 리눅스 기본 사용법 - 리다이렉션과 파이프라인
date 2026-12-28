@@ -1,0 +1,63 @@
+● 리다이렉션의 개념
+- 리눅스 명령어의 표준 입력과 표준 출력/에러의 방향을 파일로 변경하는 기능
+- 표준 입력은 키보드를 통해 입력 받는 것을 의미
+- 모니터를 통해 명령어의 실행 결과나 오류를 출력하는 것을 각각 표준 출력과 표준 에러라고 한다.
+- 표준 입력을 키보드가 아닌 파일로 읽어오고, 표준 출력이나 표준 에러를 모니터가 아닌 파일로 출력하는 것이 리다이렉션의 핵심이다.
+
+● 표준 입출력에 대한 기호와 사용법
+- 표준 입력 : 기호는 <, 표준 입력을 파일에서 읽기, ex. sort < fruit.txt
+- 표준 출력 : 기호는 >, 표준 출력을 파일에서 덮어쓰기, ex. ls -l > ls.txt
+              기호는 >>, 표준 출력을 파일에 추가하기, ex. ls -l >> ls.txt
+- 표준에러 : 기호는 2>, 표준 에러를 파일에 덮어쓰기, ex. mkdir 2> error.txt
+             기호는 2>>, 표준 에러를 파일에 추가하기, ex. mkdir 2>> error.txt
+- 표준 출력 + 에러 : 기호는 &>, 표준 출력과 표준 에러를 파일에 덮어쓰기, ex. [명령어] &> outout.txt
+                    기호는 &>>, 표준 출력과 표준에러를 파일에 추가하기, ex. [명령어] &>> outout.txt
+-----------------------------------------------------------------------------------------------------------------------------
+● echo 명령어
+- 사전적 의미는 메아리로, 사용자가 입력한 명령어를 그대로 화면에 출력하는 명령어
+-----------------------------------------------------------------------------------------------------------------------------
+● 리다이렉션의 예시
+
+- 표준 출력(덮어쓰기)
+ubuntu@ubuntu:~$ echo "A" >> echo.txt
+ubuntu@ubuntu:~$ cat ls.txt
+A
+ubuntu@ubuntu:~$ echo "B" >> echo.txt
+ubuntu@ubuntu:~$ cat ls.txt
+B
+
+- 표준 출력(추가하기)
+ubuntu@ubuntu:~$ echo "A" >> echo.txt
+ubuntu@ubuntu:~$ cat echo.txt
+A
+ubuntu@ubuntu:~$ echo "B" >> echo.txt
+ubuntu@ubuntu:~$ cat echo.txt
+A
+B
+
+- 표준 입력
+ubuntu@ubuntu:~$ nano fruit.txt → nano 편집기에 banana apple orange를 입력해 넣는다.
+ubuntu@ubuntu:~$ cat fruit.txt
+banana
+apple
+orange
+ubuntu@ubuntu:~$ sort < fruti.txt → sort 명령어를 입력한다 그러면 알파벳 순서로 나열됨을 확인할 수 잇다.
+apple
+banana
+orange
+
+- 표준 입력 후 입력된 내용을 바로 출력하는
+ubuntu@ubuntu:~$ sort < fruti.txt > sorted.txt
+ubuntu@ubuntu:~$ cat sorted.txt
+apple
+banana
+orange
+
+- 표준 에러의 예시
+ubuntu@ubuntu:~$ mkdir 2> error.txt → mkdir 다음 인자를 안 넣어 줫기 때문에 오류가 발생하고 그 오류를 error.txt에 넣어줬다.
+ubuntu@ubuntu:~$ cat error.txt
+mkdir: missing operand
+try 'mkdir --help' for more information.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+파이프의 개념
+- 리눅스에서 한 프로세스의 출력을 다른 프로세스의 입력으로 연결하는 통
