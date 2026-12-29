@@ -4,11 +4,9 @@
 
 ● nano 단축키
 Ctrl + T : 명령실행
-Ctrl + K : 문자열 잘라내기
-Ctrl + U : 문자열 붙여넣
+Ctrl + K : 한 줄 잘라내기
+Ctrl + U : 문자열 붙여넣기
 Ctrl + O : 저장
 Ctrl + X : 종료
 Ctrl + W : 검색
-Ctrl + K : 한 줄 잘라내기
-Ctrl + U : 붙여넣기
 Ctrl + G : 도움말
