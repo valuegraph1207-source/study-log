@@ -1,0 +1,26 @@
+명령어	뜻	예시
+pwd	지금 내가 있는 폴더 위치 보기	pwd
+ls	현재 폴더 안의 목록 보기	ls
+ls -a	숨김 파일까지 모두 보기	ls -a
+cd 폴더이름	그 폴더로 들어가기	cd photos
+cd ..	한 단계 위 폴더로 나가기	cd ..
+touch 파일	빈 파일 만들기	touch a.txt
+mkdir 폴더	폴더 만들기	mkdir photos
+cp 원본 대상	복사하기	cp a.txt photos/
+mv 원본 대상	옮기기	mv a.txt photos/
+mv 옛이름 새이름	이름 바꾸기	mv a.txt b.txt
+rm 파일	삭제하기	rm b.txt명령어	뜻	예시
+echo "글" > 파일	파일에 쓰기 (기존 내용은 지워짐)	echo "hi" > a.txt
+echo "글" >> 파일	기존 내용 뒤에 이어 쓰기	echo "bye" >> a.txt
+cat 파일	내용 전부 보기	cat a.txt
+head -n 숫자 파일	앞에서 몇 줄만 보기	head -n 2 a.txt
+tail -n 숫자 파일	뒤에서 몇 줄만 보기	tail -n 2 a.txt
+wc -l 파일	몇 줄인지 세기	wc -l a.txt
+find . -name "a.txt"	현재 폴더 아래에서 a.txt 찾기
+find . -name "*.jpg"	.jpg로 끝나는 파일 모두 찾기
+grep "단어" 파일	단어가 들어간 줄만 보기
+grep -n "단어" 파일	줄 번호도 함께 보기
+grep -i "단어" 파일	대소문자 구분 없이 찾기
+grep -r "단어" .	현재 폴더 아래 모든 파일에서 찾기
+
+활용해서 클로드와 함께 직접 실습 공부
